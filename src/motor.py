@@ -6,7 +6,7 @@ load_dotenv()
 from enum import Enum
 from pydantic import BaseModel, Field, ValidationError
 
-# 1. CONTRATO DE DATOS: cambiá estos campos por los de tu historia de usuario
+# 1. CONTRATO DE DATOS: 
 class Categoria(str, Enum):
     mora_temprana = "mora_temprana"
     mora_avanzada = "mora_avanzada"
@@ -53,7 +53,7 @@ monto: {monto_cuota}
 saldo: {saldo_caja_ahorro}
 """
 
-# 3. LLAMADA AL MODELO (simulada): reemplazala por OpenAI o Anthropic
+# 3. LLAMADA AL MODELO (CLAUDE HAIKU): 
 def llamar_modelo(prompt: str) -> tuple[str, dict]:
     cliente = anthropic.Anthropic()
     respuesta = cliente.messages.create(
@@ -72,7 +72,7 @@ def llamar_modelo(prompt: str) -> tuple[str, dict]:
     }
     return texto, uso
 
-# 4. MEDICIÓN: completá con los precios publicados de tu modelo (USD por 1M de tokens)
+# 4. MEDICIÓN: precios publicados del modelo (USD por 1M de tokens)
 PRECIO_ENTRADA = 0.10
 PRECIO_SALIDA = 0.50
 
